@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Port Authority Workplace Scenarios</title>
+<style>
+:root{--primary:#0A0C4F;--secondary:#08093E;--text1:#12195B;--text2:#161617;}
+body{margin:0;font-family:Arial,Helvetica,sans-serif;color:var(--text2);background:#f4f6f8}
+.wrapper{display:flex;min-height:100vh}
+.sidebar{width:220px;background:var(--secondary);padding:20px;box-sizing:border-box}
+.sidebar button{width:100%;margin-bottom:12px;padding:12px;background:var(--primary);color:white;border:none;border-radius:6px;font-weight:bold;cursor:pointer}
+.content{flex:1;padding:28px;box-sizing:border-box}
+.scenario{display:none;max-width:900px}
+.scenario.active{display:block}
+h1,h2{color:var(--text1)}
+.option{background:#eef2f5;padding:12px;border-radius:6px;margin:10px 0}
+.reveal{background:#2e7d32;color:white;border:none;padding:10px 14px;border-radius:6px;cursor:pointer;margin-top:8px}
+.answer{display:none;margin-top:10px;padding:10px;background:#e6f0ea;border-left:4px solid #2e7d32}
+.questions, .apps{margin-top:20px;background:white;padding:16px;border-radius:8px}
+footer{text-align:center;margin-top:40px;font-size:14px;color:#555}
+@media(max-width:768px){.wrapper{flex-direction:column}.sidebar{width:100%;display:flex;gap:10px}}
+</style>
+<script>
+function showScenario(id){document.querySelectorAll('.scenario').forEach(s=>s.classList.remove('active'));document.getElementById(id).classList.add('active');}
+function toggle(id){const e=document.getElementById(id);e.style.display=e.style.display==='block'?'none':'block';}
+</script>
+</head>
+<body>
+<div class="wrapper">
+<div class="sidebar">
+<button onclick="showScenario('s1')">Scenario 1</button>
+<button onclick="showScenario('s2')">Scenario 2</button>
+</div>
+<div class="content">
+
+<div id="s1" class="scenario active">
+<h1>Scenario 1: Berth Allocation and Compliance</h1>
+<p>A commercial fishing vessel operator continues to use a berth outside allocated times, citing weather pressures and fairness concerns.</p>
+<h2>Response Options</h2>
+<div class="option">Option 1: Continue informal warnings to avoid tension.</div>
+<div class="option">Option 2: Clearly reinforce safety and equity requirements while acknowledging operational pressures.</div>
+<div class="option">Option 3: Immediately escalate to enforcement action without discussion.</div>
+<button class="reveal" onclick="toggle('a1')">Reveal Preferred Response</button>
+<div class="answer" id="a1"><strong>Preferred response:</strong> Option 2 balances compliance, safety and relationship management.</div>
+<div class="apps"><h2>Workplace Applications</h2>
+<ol>
+<li>How can staff enforce compliance while maintaining professional relationships?</li>
+<li>What language helps address perceived inconsistency fairly?</li>
+<li>How does this approach support whole-of-port safety?</li>
+</ol></div>
+<div class="questions"><h2>Discussion Questions</h2>
+<ol>
+<li>What risks arise if non-compliance is overlooked?</li>
+<li>How should flexibility be framed without undermining rules?</li>
+<li>What support might operators need to comply?</li>
+</ol></div>
+</div>
+
+<div id="s2" class="scenario">
+<h1>Scenario 2: Fatigue and Accountability</h1>
+<p>A committed employee working extended hours shows signs of fatigue-related lapses but resists discussion.</p>
+<h2>Response Options</h2>
+<div class="option">Option 1: Allow the employee to manage their own limits.</div>
+<div class="option">Option 2: Address fatigue risks, reinforce procedures, and acknowledge workload pressures.</div>
+<div class="option">Option 3: Formally discipline the employee immediately.</div>
+<button class="reveal" onclick="toggle('a2')">Reveal Preferred Response</button>
+<div class="answer" id="a2"><strong>Preferred response:</strong> Option 2 promotes safety, wellbeing and accountability.</div>
+<div class="apps"><h2>Workplace Applications</h2>
+<ol>
+<li>How can leaders normalise conversations about fatigue?</li>
+<li>What is the leadership duty when safety risks emerge?</li>
+<li>How does early intervention reduce organisational risk?</li>
+</ol></div>
+<div class="questions"><h2>Discussion Questions</h2>
+<ol>
+<li>Why might committed staff resist these conversations?</li>
+<li>What systems can support fatigue management?</li>
+<li>How can trust be maintained in high-risk environments?</li>
+</ol></div>
+</div>
+
+<footer>© 2026 Reframe WA Consulting</footer>
+</div>
+</div>
+</body>
+</html>
